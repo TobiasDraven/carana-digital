@@ -166,6 +166,9 @@ A green count against a stale baseline is a fabricated green. Recount at read ti
 - **Version control:** this repo is a git repo. Commit with a Conventional Commit message. Faris
   commits self-identify: `git -c user.name="Faris al-Faris" -c user.email=faris@openclaw.ai
   commit`. Do not touch `openclaw.ai` DNS or identity.
+- **THIS REPO STAYS PRIVATE UNTIL FURTHER NOTICE (operator, 2026-12-06).** Local git only. No
+  remote, no push, no GitHub repository, no publishing of any kind. `git remote -v` must stay
+  empty. Lift this only on an explicit operator instruction.
 
 ## 10. Current defect — first task
 
