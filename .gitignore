@@ -1,0 +1,16 @@
+# venv and uv artefacts (this repo root IS the venv)
+.lock
+CACHEDIR.TAG
+pyvenv.cfg
+Lib/
+Scripts/
+share/
+include/
+__pycache__/
+*.pyc
+
+# binaries — 37 MB, regenerate with build_vectors.py; excluded from source control
+out/
+
+# QA images live in the vault, not here
+*.png
