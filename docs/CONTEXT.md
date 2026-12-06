@@ -183,6 +183,12 @@ Before you call any change done:
   currently imports PyMuPDF (AGPL), which blocks publishing the code as MIT until resolved — see
   `docs/LICENSING.md` §4. Do not describe the code licence as settled.
 - **Before any release,** run `.github/RELEASE-CHECKLIST.md`. It is not decoration.
+- **Quality gate: Rigour.** `npx --yes @rigour-labs/cli@7.1.0 check --ci` must print PASS with
+  exit 0 before any commit that touches `src/`. Exit 3 is an internal error, never a pass.
+  Full setup, scope, and the traps: `docs/QUALITY.md`.
+- **One file, one responsibility.** The gate's `max_file_lines` is 350 — tighter than the 400
+  ceiling the operator set, so no threshold was touched. Split along a contract boundary, never at
+  an arbitrary line. Do not add a path holding source to `ignore:` to clear a finding.
 
 ## 10. Current defect — first task
 

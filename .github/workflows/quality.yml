@@ -1,0 +1,43 @@
+name: quality
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  rigour:
+    name: Rigour gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # The baseline is persistent; a stale .rigour/ reports phantom drift.
+      - name: Clear gate state
+        run: rm -rf .rigour rigour-report.json rigour-fix-packet.json
+      # No API key: deep analysis is opt-in, so the deterministic gates run
+      # with no secrets in CI at all.
+      - name: Rigour check
+        id: gate
+        run: |
+          set +e
+          npx --yes @rigour-labs/cli@7.1.0 check --ci > rigour.log 2>&1
+          rc=$?
+          set -e
+          cat rigour.log
+          if [ "$rc" = "3" ]; then
+            echo "::error::Rigour internal error (exit 3). This is not a pass."
+            exit 3
+          fi
+          exit "$rc"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rigour-report
+          path: |
+            rigour.log
+            rigour-report.json
+          if-no-files-found: ignore
