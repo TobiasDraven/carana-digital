@@ -17,7 +17,9 @@ for n in pyogrio.list_layers(GPKG)[:, 0]:
     g = gpd.read_file(GPKG, layer=n, engine="pyogrio")
     print("  %-14s %4d" % (n, len(g)))
 
-p = pymupdf.open(PDF)[0]
+doc = pymupdf.open(PDF)
+p = doc[0]
+
 s = 2.0
 rp = p.get_pixmap(matrix=pymupdf.Matrix(s, s), alpha=False)
 img = np.frombuffer(rp.samples, np.uint8).reshape(rp.height, rp.width, rp.n)[:, :, :3]
@@ -39,15 +41,18 @@ try:
     lakes = gpd.read_file(GPKG, layer="water_polys", engine="pyogrio")
     for geom in lakes.geometry:
         draw(geom, "#7fd4ff", 0, fill=True)
-except Exception:
-    pass
+except Exception as exc:
+    # A QA render that silently drops a layer reports a clean map that is not
+    # the map under test. Say it out loud and keep going.
+    print("WARN: water_polys not drawn:", exc)
 styles = {"rivers": ("#0060c0", 1.0), "roads_unpaved": ("#f39c12", 0.8),
           "railway": ("#111111", 0.9), "roads_paved": ("#e00000", 1.1),
           "boundaries": ("#00a000", 0.9)}
 for layer, (col, lw) in styles.items():
     try:
         g = gpd.read_file(GPKG, layer=layer, engine="pyogrio")
-    except Exception:
+    except Exception as exc:
+        print("WARN: %s not drawn: %s" % (layer, exc))
         continue
     for geom in g.geometry:
         draw(geom, col, lw)
@@ -56,4 +61,5 @@ ax.axis("off")
 plt.tight_layout(pad=0)
 plt.savefig(QA, bbox_inches="tight")
 plt.close()
+doc.close()
 print("QA written:", QA)

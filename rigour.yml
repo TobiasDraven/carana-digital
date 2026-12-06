@@ -253,6 +253,12 @@ gates:
     block: false
     ignore_patterns: []
   deep:
+    # Deep model analysis is OPT-IN via `rigour check --deep`, not implied.
+    # With a provider configured, deep otherwise runs on every invocation and
+    # one file costs ~2 minutes. The deterministic 24 gates are the CI bar;
+    # a model opinion is a review tool, not a merge gate. Not a threshold
+    # change: no gate limit is altered.
+    enabled: false
     temperature: 0.1
     intent_checks: false
     checks:
@@ -320,5 +326,14 @@ ignore:
   - .mypy_cache/**
   - "*.egg-info/**"
   - vendor/**
+  # The repo root IS the virtualenv (uv venv .). Its interpreter, stdlib and
+  # site-packages are third-party, not our source.
+  - Scripts/**
+  - Lib/**
+  - share/**
+  - include/**
+  # Generated data: GeoTIFFs, the GeoPackage and build output. Rebuilt by the
+  # pipeline, gitignored, and never authored by hand. Not source.
+  - out/**
 preset: api
 paradigm: functional

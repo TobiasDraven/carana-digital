@@ -19,7 +19,9 @@ PAGE_H = 540.0
 crs = CRS.from_proj4("+proj=tmerc +lat_0=0 +lon_0=55 +k=1 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs")
 
 places = pd.read_csv(CSV)
-p = pymupdf.open(PDF)[0]
+doc = pymupdf.open(PDF)
+p = doc[0]
+
 reds = []
 for d in p.get_drawings():
     f = d.get("fill"); r = d["rect"]
@@ -72,4 +74,5 @@ ax.axis("off")
 plt.tight_layout(pad=0)
 plt.savefig(QA + r"\QA_pop_major.png", bbox_inches="tight")
 plt.close()
+doc.close()
 print("QA written")
