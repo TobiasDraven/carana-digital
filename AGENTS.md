@@ -21,8 +21,9 @@ and the activity log. Read it before work, update it after.
 
 ## Standing rules in one line
 
-Do not alter the canon map. Anything finer than the sheet is logged invention. Binaries and the
-venv stay outside the vault. The repo stays private: no remote, no push, no publishing. Report
-into the task file. Commit with a Conventional Commit.
+This repository is **public** (github.com/TobiasDraven/carana-digital) and open-licensed: data and
+docs CC BY 4.0, our code MIT. Do not alter the canon map. Anything finer than the sheet is logged
+invention. The source sheet and any Arma 3 extracted file are never committed. Binaries and the venv
+stay outside the vault. Report into the task file. Commit with a Conventional Commit.
 
 Details, and the reason behind each, are in `docs/CONTEXT.md`.
