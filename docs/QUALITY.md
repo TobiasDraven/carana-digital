@@ -72,6 +72,21 @@ npx --yes @rigour-labs/cli@7.1.0 check --deep --no-cache --provider custom \
    the repo, or delete before measuring. It was right to flag it.
 5. **MSYS paths do not translate for native Node.** Passing `/c/Users/...` as a log path produced a
    stray `C:\c\Users\...` tree. Use `C:/Users/...` for anything a native program reads or writes.
+6. **`file-guard` fires on your own uncommitted edits, by design.** `docs/**`, `.github/**` and
+   `rigour.yml` are protected, so the gate reports them as modified until the change is committed.
+   Every documentation edit therefore reads red until it lands. The cycle is: edit → gate reports
+   `file-guard` → commit → gate green. This is a pre-commit signal, not a defect; do not "fix" it by
+   editing `rigour.yml`.
+
+## Working order
+
+Because of trap 6, run the gate for a **code** verdict on a clean tree, and treat `file-guard` on
+documentation as the reminder it is:
+
+```bash
+npx --yes @rigour-labs/cli@7.1.0 check --ci    # code edits: must be PASS / 0
+# docs edit → file-guard → commit → re-run → PASS / 0
+```
 
 ## Findings this gate has already caught
 
