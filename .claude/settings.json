@@ -1,0 +1,47 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx --yes @rigour-labs/cli@7.1.0 hooks check --stdin --block"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx --yes @rigour-labs/cli@7.1.0 hooks stop --tool claude",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx --yes @rigour-labs/cli@7.1.0 hooks push --stdin",
+            "timeout": 1800
+          }
+        ]
+      },
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx --yes @rigour-labs/cli@7.1.0 hooks check --mode dlp --stdin"
+          }
+        ]
+      }
+    ]
+  }
+}
