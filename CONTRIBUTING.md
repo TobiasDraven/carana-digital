@@ -32,15 +32,18 @@ that is honest is worth more than a beautiful one that lies.
 
 ## The PyMuPDF problem
 
-`build_vectors.py` and `qa_overlay.py` import **PyMuPDF**, which is **AGPL-3.0**. The repository is
-MIT. That combination is a licence that lies, and it blocks publishing the code as MIT.
+`build_vectors.py` and `qa_overlay.py` import **PyMuPDF**, which is **AGPL-3.0** (or a paid Artifex
+commercial licence). Our own code is MIT, but the full pipeline inherits an AGPL dependency — so the
+repository does not claim "the code is MIT" without qualification. `LICENSE-CODE` states the scope.
 
 **A contribution that replaces PyMuPDF with a permissive library would be the single most valuable
 code contribution available.** The hard part is `page.get_drawings()`, which extracts vector stroke
-paths with colour and dash attributes. Candidates: `pdfplumber` (MIT) for text and line objects,
-`pypdf` (BSD) for structure. See `docs/LICENSING.md` §4.
+paths with colour and dash attributes — the very thing the stroke classifier depends on. Candidates:
+`pdfplumber` (MIT) for text and line objects, `pypdf` (BSD) for structure. See
+`docs/LICENSING.md` §4.
 
-Until it is replaced, the data is publishable and the code is not.
+The data is already built and carries no PyMuPDF obligation, so it can be published and reused
+regardless.
 
 ## Development
 

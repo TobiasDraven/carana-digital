@@ -75,8 +75,13 @@ It is also, simply, a useful thing to hand to the people who train peacekeepers.
 Plus a 100 m national DEM (stepped and smoothed) and a 10 m tactical sample tile.
 
 **Format:** GeoPackage (EPSG local Transverse Mercator, metres) and GeoTIFF.
-**Licence:** data and docs CC BY 4.0; code MIT. See [`LICENSE`](LICENSE) and
+**Licence:** data and docs CC BY 4.0; our code MIT. See [`LICENSE`](LICENSE) and
 [`LICENSE-CODE`](LICENSE-CODE).
+
+> **One honest caveat.** The pipeline currently needs **PyMuPDF** to read the source PDF, and
+> PyMuPDF is AGPL-3.0 (or a paid commercial licence). Our own code is MIT; the full pipeline
+> inherits an AGPL dependency. The data is unaffected — it is already built. Replacing PyMuPDF is
+> the most valuable open contribution; see [`docs/LICENSING.md`](docs/LICENSING.md) §4.
 
 ## Quick start
 

@@ -2,6 +2,36 @@ MIT License
 
 Copyright (c) 2026 Tobias Draven and Carana Digital contributors
 
+--------------------------------------------------------------------------------
+SCOPE — read this before relying on the MIT grant below
+--------------------------------------------------------------------------------
+
+This MIT licence covers the code that is our own work: the pipeline logic, the
+classification rules, the GeoPackage schema, the QA rendering and the build
+orchestration.
+
+IT DOES NOT COVER THE FULL IMPORT GRAPH OF src/. Two modules import PyMuPDF
+("pymupdf"), which is dual-licensed GNU AGPL-3.0 or an Artifex commercial
+licence:
+
+    src/build_vectors.py    uses page.get_drawings() and page.get_pixmap()
+    src/qa_overlay.py       uses page.get_pixmap()
+
+If you run, modify or redistribute those scripts, the AGPL-3.0 obligations attach
+to your use of PyMuPDF. That is a property of the dependency, not of our code,
+and it is why this file does not claim "the code is MIT" without qualification.
+Replacing PyMuPDF with a permissive library is tracked in CONTRIBUTING.md and
+docs/LICENSING.md section 4. Until then, the honest statement is:
+
+    The project's own code is MIT. The full pipeline currently requires an AGPL
+    dependency to read the source PDF.
+
+No files are copied from Arma 3 or any other Bohemia Interactive product.
+
+--------------------------------------------------------------------------------
+
+MIT License text follows.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
