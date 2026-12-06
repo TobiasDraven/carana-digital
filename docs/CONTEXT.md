@@ -170,9 +170,19 @@ Before you call any change done:
 - **Version control:** this repo is a git repo. Commit with a Conventional Commit message. Faris
   commits self-identify: `git -c user.name="Faris al-Faris" -c user.email=faris@openclaw.ai
   commit`. Do not touch `openclaw.ai` DNS or identity.
-- **THIS REPO STAYS PRIVATE UNTIL FURTHER NOTICE (operator, 2026-12-06).** Local git only. No
-  remote, no push, no GitHub repository, no publishing of any kind. `git remote -v` must stay
-  empty. Lift this only on an explicit operator instruction.
+- **THIS REPO IS PUBLIC (operator, 2026-12-06).** The private-repo rule of the same date is LIFTED.
+  Carana Digital is an open-source project; the repository is published and pushed. The goal is to
+  give the dataset and pipeline back to the UN training community.
+- **The source sheet must never be committed.** It is not ours to redistribute. CI enforces this
+  (`.github/workflows/fidelity.yml`); `git ls-files | grep -i carana-maps` must return nothing.
+- **No file extracted from Arma 3 or any Bohemia Interactive product is ever committed.** Absolute
+  rule. See `docs/LICENSING.md` §5.
+- **Invention must be flagged.** Any authored geometry carries `invented: true` in the data and a row
+  in `docs/FIDELITY.md` §6. CI checks the register.
+- **Licensing split:** data and docs CC BY 4.0 (`LICENSE`), code MIT (`LICENSE-CODE`). `src/`
+  currently imports PyMuPDF (AGPL), which blocks publishing the code as MIT until resolved — see
+  `docs/LICENSING.md` §4. Do not describe the code licence as settled.
+- **Before any release,** run `.github/RELEASE-CHECKLIST.md`. It is not decoration.
 
 ## 10. Current defect — first task
 
