@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Carana Digital: a georeferenced reconstruction of the Carana training scenario"
+abstract: >-
+  An open, georeferenced reconstruction of Carana, the fictional country created by the United
+  Nations Integrated Training Service for peace-operations scenario-based training. Delivered as
+  vector layers, a national digital elevation model and web tiles, with the fidelity ceiling stated
+  explicitly. Based on United Nations map.
+type: dataset
+license: CC-BY-4.0
+license-url: "https://creativecommons.org/licenses/by/4.0/legalcode"
+repository-code: "https://github.com/TobiasDraven/carana-digital"
+url: "https://github.com/TobiasDraven/carana-digital"
+keywords:
+  - geospatial
+  - gis
+  - digital-elevation-model
+  - training
+  - peace-operations
+  - fictional-terrain
+  - geopackage
+  - open-data
+authors:
+  - family-names: "Draven"
+    given-names: "Tobias"
+    affiliation: "Centre for Conflict Simulation (CONSIM), South African National Defence Force"
+  - name: "Carana Digital contributors"
+version: "0.1.0"
+date-released: "2026-12-06"
+notes: >-
+  Based on United Nations map. The Carana scenario and its canon are the work of the United Nations
+  Integrated Training Service. This dataset is a derived product and is not an official United
+  Nations product, nor is it endorsed by the United Nations.

@@ -1,0 +1,93 @@
+# NOTICE — provenance and attribution
+
+This file records where the Carana Digital dataset comes from, what it derives from, what it
+claims, and what it does **not** claim. Read it before redistributing anything here.
+
+## 1. The source
+
+Carana is a fictional country on the fictional continent Fasia, created by the **United Nations
+Integrated Training Service** (ITS) for scenario-based training of military staff officers in
+peace operations. It is not a real place and it has no real coordinates.
+
+The published source package is:
+
+- *UN Military Staff Officers — Scenario Based Exercise — CARANA Country Study — Complete
+  Package*, United Nations Integrated Training Service, hosted at `unmissions.org`.
+- *CARANA Maps*, the map sheet set accompanying that package.
+
+The sheet set is the primary source this project digitises. It carries seven pages: a Topography
+sheet, two repeats of the settlement base, two thematic line sheets (hydrology, security), and two
+sheets at a different extent.
+
+**The source sheet is not redistributed in this repository.** Only derived vector and raster
+products, and our own documentation, are published here. A user who wants the original sheet should
+obtain it from its publisher.
+
+## 2. What the United Nations permits, and what it requires
+
+Quoted from the United Nations Geospatial Information Section, *Map permissions*
+(<https://www.un.org/geospatial/en/mandates/public>), section "To use a United Nations map with
+modifications":
+
+> If you wish to use any United Nations map as a basis for derived products or for creating your
+> own map, you may do so. However, you will be solely responsible for the content of any modified
+> map. We require you to remove the United Nations name and the map reference number. Should you
+> wish to credit the source you may include the phrase "based on United Nations map."
+
+This project acts on that text:
+
+| Requirement | How this project complies |
+|---|---|
+| Derived products are permitted | The entire repository is a derived product: vectorisation, georeferencing, DEM, schema. |
+| Be solely responsible for the content | `docs/FIDELITY.md` states exactly what is measured and what is invented, without qualification. |
+| **Remove the United Nations name** | No distributed artefact carries the United Nations name as a map imprint. Where the source is named at all, it is named as provenance in this file and in the citation, never as an imprint on a map. |
+| **Remove the map reference number** | The source sheet we hold carries **no** United Nations map reference number. Confirmed by reading the PDF text layer on 2026-12-06: it is a PowerPoint-derived rebuild (producer "Mac OS X Quartz PDFContext") with no `Map No.` and no United Nations imprint. There is therefore nothing to remove, and nothing was reproduced. |
+| Credit the source if desired | We do: "based on United Nations map", in the citation below and in the required attribution in `LICENSE`. |
+
+If a later edition of the source is obtained that **does** carry an imprint and a reference number,
+that imprint and number must be removed from every derived artefact before publication. This is a
+standing rule, not a one-time check — see `docs/LICENSING.md` §3.
+
+## 3. What this project claims
+
+Copyright in this repository covers **our own work only**:
+
+- the vectorisation of the sheet into typed layers (population centres, roads, railway, rivers,
+  boundaries, water),
+- the georeferencing and the local Transverse Mercator frame,
+- the digital elevation model and its smoothed variant,
+- the GeoPackage schema, the tile scheme and the tooling,
+- all documentation, QA renders and cartographic materials produced here.
+
+Licensed CC BY 4.0 for data and documentation (`LICENSE`); MIT for code (`LICENSE-CODE`).
+
+## 4. What this project does **not** claim
+
+- **No rights in the Carana canon.** The country, its place names, its provinces and its history
+  belong to the United Nations Integrated Training Service.
+- **No endorsement, affiliation or authorisation** by the United Nations. Nothing here is an
+  official United Nations product.
+- **No rights in third-party software.** rasterio, GDAL, shapely, geopandas, pyogrio, numpy, scipy
+  and matplotlib carry their own licences; see `LICENSES/` and `docs/LICENSING.md` §4.
+
+## 5. Citation
+
+If you use this dataset, cite it as:
+
+```
+Draven, T. and contributors (2026). Carana Digital: a georeferenced reconstruction
+of the Carana training scenario. https://github.com/TobiasDraven/carana-digital
+Licensed CC BY 4.0. Based on United Nations map.
+```
+
+## 6. Glossary of the two names in this repository
+
+There are two names in play, and they are not interchangeable:
+
+| Name | What it is |
+|---|---|
+| **Carana** | The fictional country, created by the United Nations Integrated Training Service. Not ours. |
+| **Carana Digital** | This project, its dataset and its documentation. Ours, under the licences above. |
+
+The repository directory on the build machine is `carana-gis`; the public repository is
+`carana-digital`. The two names refer to the same work.

@@ -1,0 +1,64 @@
+Carana Digital — Open Geospatial Dataset
+=========================================
+
+Data, documentation and cartographic materials: Creative Commons Attribution 4.0
+International (CC BY 4.0)
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to:
+  - Share: copy and redistribute the material in any medium or format
+  - Adapt: remix, transform, and build upon the material for any purpose,
+    even commercially
+
+Under the following terms:
+  - Attribution: you must give appropriate credit, provide a link to the
+    licence, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor endorses
+    you or your use.
+  - No additional restrictions: you may not apply legal terms or technological
+    measures that legally restrict others from doing anything the licence
+    permits.
+
+No warranties are given. The licence may not give you all of the permissions
+necessary for your intended use.
+
+Required attribution (the form to reproduce in a derivative product):
+
+  "Carana Digital — a georeferenced reconstruction of the Carana training
+   scenario, based on United Nations map. Digital dataset by Tobias Draven and
+   contributors, licensed CC BY 4.0."
+
+Note the phrase "based on United Nations map" is the form the United Nations
+Geospatial Information Section asks a derived cartographic product to use. See
+NOTICE for the source-provenance detail and the removal requirement.
+
+
+--------------------------------------------------------------------------------
+SCOPE OF THIS LICENCE
+--------------------------------------------------------------------------------
+
+This licence covers:
+  - all files under data/           (vectors, rasters, tiles)
+  - all files under docs/ and the repository documentation, including ROADMAP.md
+  - the QA renders and other cartographic materials produced by this project
+
+It does NOT cover the source sheet named in NOTICE, which is not redistributed
+here. It does not cover third-party dependencies, which carry their own licences
+(see LICENSES/ and docs/LICENSING.md).
+
+
+--------------------------------------------------------------------------------
+WHAT THIS LICENCE DOES NOT ASSERT
+--------------------------------------------------------------------------------
+
+The Carana scenario, its place names, its geography and its canon are the work of
+the United Nations Integrated Training Service, created for peace-operations
+scenario-based training. This project claims no rights in that canon. It claims
+rights only in its own derived dataset: the vectorisation, the georeferencing,
+the DEM, the schema, the tooling and the documentation.
+
+Nothing in this repository is an official United Nations product, and no part of
+it is endorsed by, affiliated with, or authorised by the United Nations. The
+United Nations name and the source map reference number have been removed from
+every distributed artefact, as the United Nations Geospatial Information Section
+requires of a derived product.

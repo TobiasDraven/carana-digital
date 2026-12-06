@@ -8,9 +8,22 @@ share/
 include/
 __pycache__/
 *.pyc
+.venv/
 
-# binaries — 37 MB, regenerate with build_vectors.py; excluded from source control
+# built binaries — regenerate with build_vectors.py; not source
 out/
+*.gpkg
+*.tif
 
-# QA images live in the vault, not here
+# QA images are produced per build; the good ones live with the docs
 *.png
+
+# the source sheet is not ours to redistribute
+*Carana-Maps*.pdf
+Carana-Maps*.pdf
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

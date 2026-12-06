@@ -1,0 +1,60 @@
+name: fidelity
+
+on:
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'docs/FIDELITY.md'
+      - 'src/**'
+  push:
+    branches: [main]
+
+jobs:
+  sheet-absent:
+    name: Source sheet is not committed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if the source PDF is tracked
+        run: |
+          if git ls-files | grep -iE 'carana-maps.*\.pdf$'; then
+            echo "::error::The source sheet must not be committed. It is not ours to redistribute."
+            exit 1
+          fi
+          echo "OK: source sheet absent."
+
+  invention-registered:
+    name: Invented geometry is registered
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every data file with invented geometry must appear in the register
+        run: |
+          # A shipped GeoJSON with invented:true must be named in docs/FIDELITY.md §6.
+          fail=0
+          for f in $(git ls-files 'data/**/*.geojson'); do
+            if grep -q '"invented": *true' "$f"; then
+              base=$(basename "$f")
+              if ! grep -q "$base" docs/FIDELITY.md; then
+                echo "::error file=$f::Contains invented geometry but is not registered in docs/FIDELITY.md"
+                fail=1
+              fi
+            fi
+          done
+          exit $fail
+
+  fidelity-claims:
+    name: Accuracy numbers agree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The 525 m ceiling must be stated wherever accuracy is claimed
+        run: |
+          # If a doc states horizontal accuracy it must also state the elevation ceiling.
+          for f in README.md ROADMAP.md docs/FIDELITY.md; do
+            if grep -q '0.5' "$f" && ! grep -q '525' "$f"; then
+              echo "::error file=$f::States positional accuracy without stating the 525 m elevation ceiling"
+              exit 1
+            fi
+          done
+          echo "OK: accuracy claims are accompanied by the ceiling."
