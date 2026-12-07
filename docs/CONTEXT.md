@@ -33,7 +33,27 @@ Anything finer than the sheet is invention and must be written into the task fil
 C:\DEV\carana-gis\
 ├── AGENTS.md                 pointer to this file (do not edit)
 ├── docs\CONTEXT.md           this contract
-├── README.md                 short entry point
+├── docs\HANDOVER.md          session handover; a snapshot, consumed then cleared
+├── docs\FIDELITY.md          measured vs inferred vs invented
+├── docs\LICENSING.md         the licence split and its two obstacles
+├── docs\QUALITY.md           the Rigour gate: command, scope, traps
+├── README.md                 short entry point; the public front door
+├── ROADMAP.md                M1 map, M2 globe, M3 Arma terrain, M4 consumers
+├── CHANGELOG.md              release notes
+├── CONTRIBUTING.md           how an outside contributor works here
+├── CITATION.cff              citation metadata for the dataset
+├── LICENSE                   data and docs, CC BY 4.0
+├── LICENSE-CODE              code grant, scoped for the AGPL dependency
+├── NOTICE                    UN provenance and the compliance table
+├── rigour.yml                the quality gate config; protected, do not hand-edit
+├── .claude\settings.json     Rigour hook wiring, version-pinned
+├── .mcp.json                 MCP server wiring for this repo
+├── .github\
+│   ├── workflows\fidelity.yml    CI: refuses the source sheet and Arma files
+│   ├── workflows\quality.yml     CI: runs the Rigour gate on every push
+│   ├── RELEASE-CHECKLIST.md      run before any release
+│   ├── ISSUE_TEMPLATE\fidelity-issue.md
+│   └── PULL_REQUEST_TEMPLATE.md
 ├── src\
 │   ├── extract_pop.py        PDF red-tier population centres -> pop_major (run FIRST on a clean machine)
 │   ├── build_vectors.py      the pipeline: land polygon, lakes, stroke classify, clip, GeoPackage, QA
@@ -166,7 +186,15 @@ Before you call any change done:
   one Activity Log entry, defects in Agent Corner. Keep to the checker ceilings
   (`COMMON\AGENTS\SCRIPTS\CHECKS\check-task.py`, 20 words per entry).
 - **Delegation preference (operator, in the CODE-DEV canvas):** prefer `sophon` first, then
-  `decanus` for critical work. Coding lanes go on the `FARIS` kanban board, not MAIN.
+  `decanus` for critical work.
+- **BOARD: `carana-digital` (operator ruling, 2026-12-07).** Every card for this project goes on
+  the `carana-digital` board until the operator lifts the rule — not `FARIS`, not MAIN. Pass
+  `board='carana-digital'` to every `kanban_*` call. The board is already the active board
+  (`hermes kanban boards switch carana-digital`), but a tool call must still name it or it resolves
+  to the default and the card lands on the wrong board.
+- **Cards follow `SUBAGENT-PROFILE-KANBAN-WORKFLOW.md`.** One writer per file; each body carries
+  its own decisions; paste `SOPHON-DELEGATION-SOP.md` into every Sophon card; a cheap profile gets a
+  bounded mechanical card under about 25 minutes. No worker commits — Faris commits.
 - **Version control:** this repo is a git repo. Commit with a Conventional Commit message. Faris
   commits self-identify: `git -c user.name="Faris al-Faris" -c user.email=faris@openclaw.ai
   commit`. Do not touch `openclaw.ai` DNS or identity.
